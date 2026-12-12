@@ -1,0 +1,9 @@
+{
+  "name": "@biblioteca/domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./import-book": { "types": "./dist/import-book.d.ts", "default": "./dist/import-book.js" } },
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "dependencies": { "fflate": "^0.8.2", "pdf-lib": "^1.17.1" }
+}

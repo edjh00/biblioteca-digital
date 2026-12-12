@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BookFormat {
+  PDF
+  EPUB
+}
+
+enum ReadingStatus {
+  PENDING
+  READING
+  FINISHED
+}
+
+enum BookSource {
+  UPLOAD
+  OPEN_LIBRARY
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  quotaBytes   BigInt   @default(1000000000)
+  usedBytes    BigInt   @default(0)
+  createdAt    DateTime @default(now())
+  books        Book[]
+  sessions     Session[]
+}
+
+model Session {
+  tokenHash String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Book {
+  id          String          @id @default(uuid())
+  ownerId     String
+  owner       User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title       String
+  author      String          @default("")
+  format      BookFormat?
+  status      ReadingStatus   @default(PENDING)
+  fileKey     String?         @unique
+  sha256      String?
+  sizeBytes   BigInt          @default(0)
+  source      BookSource      @default(UPLOAD)
+  externalId  String?
+  externalUrl String?
+  coverId     Int?
+  isbn        String?
+  firstPublishYear Int?
+  coverKey    String?
+  coverBytes  BigInt          @default(0)
+  createdAt   DateTime        @default(now())
+  progress    ReadingProgress?
+  bookmarks   Bookmark[]
+
+  @@unique([ownerId, sha256])
+  @@unique([ownerId, source, externalId])
+  @@index([ownerId, createdAt])
+}
+
+model ReadingProgress {
+  bookId    String   @id
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  position  Json
+  version   Int      @default(1)
+  updatedAt DateTime @updatedAt
+}
+
+model Bookmark {
+  id        String   @id @default(uuid())
+  bookId    String
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  position  Json
+  label     String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([bookId])
+}

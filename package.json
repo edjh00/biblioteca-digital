@@ -1,0 +1,42 @@
+{
+  "name": "biblioteca-digital",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API \"npm run dev -w @biblioteca/web\" \"npm run dev -w @biblioteca/api\"",
+    "dev:web": "npm run dev -w @biblioteca/web",
+    "build": "npm run prepare:shared && npm run db:generate && npm run build -w @biblioteca/api && npm run build -w @biblioteca/web",
+    "typecheck": "npm run prepare:shared && npm run db:generate && npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "db:validate": "npm run db:validate -w @biblioteca/api",
+    "prepare:shared": "npm run build -w @biblioteca/domain",
+    "predev": "npm run prepare:shared && npm run db:generate",
+    "predev:web": "npm run prepare:shared",
+    "pretest": "npm run prepare:shared",
+    "db:generate": "npm run db:generate -w @biblioteca/api",
+    "db:migrate": "npm run db:migrate -w @biblioteca/api",
+    "db:start": "docker compose up -d postgres",
+    "db:backup": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/backup.ps1",
+    "db:restore": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/restore.ps1",
+    "test:integration": "npm run prepare:shared && npm run db:generate && npm run build -w @biblioteca/api && node scripts/test-integration.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "vitest": "^5.1.2",
+    "fake-indexeddb": "^6.2.4",
+    "typescript": "^5.9.3",
+    "jsdom": "^27.2.0"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "^0.9.12",
+    "effect": "^3.22.1"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+storage/
+backups/
+.tmp/
+*.log
+*.tsbuildinfo
+playwright-report/
+test-results/
+apps/api/src/generated/
