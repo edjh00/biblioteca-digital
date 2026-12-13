@@ -1,6 +1,6 @@
-# Biblioteca digital
+# Inkie · Biblioteca digital
 
-Una biblioteca personal para importar libros, leerlos y volver a la última posición guardada.
+Inkie significa tinta en red: una biblioteca personal para guardar libros, leerlos y retomar cada historia desde la web.
 
 ## Estado: cuentas y almacenamiento en servidor
 

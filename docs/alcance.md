@@ -1,6 +1,6 @@
 # Alcance y reglas de la biblioteca
 
-Decisiones iniciales acordadas el 8 de diciembre de 2026. El nombre definitivo queda pendiente; usamos «Biblioteca» como nombre de trabajo.
+Decisiones iniciales acordadas el 8 de diciembre de 2026. El nombre del producto es **Inkie**: combina *ink* (tinta) con la idea de una biblioteca conectada a la web. La interfaz usa «Inkie · Tinta en red» como marca.
 
 Actualización del 10 de diciembre de 2026: se implementaron cuentas, sesiones revocables, almacenamiento privado en servidor y progreso remoto. La biblioteca local anterior se conserva como origen de una importación voluntaria.
 
